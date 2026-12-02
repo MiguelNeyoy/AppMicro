@@ -1,0 +1,23 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    - cron: "0 12 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::notice::Secrets SUPABASE_URL o SUPABASE_ANON_KEY aun no estan configurados. Omitiendo ping."
+            exit 0
+          fi
+          curl -fsS "${SUPABASE_URL%/}/rest/v1/unidades_academicas?select=clave&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" > /dev/null
+          echo "Supabase keepalive ping OK."

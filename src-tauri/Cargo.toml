@@ -1,0 +1,22 @@
+[package]
+name = "app-microfilm"
+version = "1.0.0"
+description = "APP Microfilm"
+authors = ["APP Microfilm"]
+edition = "2021"
+
+[lib]
+name = "app_microfilm_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+keyring = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-single-instance = "2"
